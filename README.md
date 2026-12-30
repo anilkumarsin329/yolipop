@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YOLIPOP frontend
 
-## Getting Started
-
-First, run the development server:
+Frontend-only storefront for YOLIPOP prebiotic sparkling soda. There is no backend, database, sign-in or payment.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run dev` is always slower than the real site. To judge speed, run the production version:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start -- -p 3100   # http://localhost:3100
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to change things
 
-## Learn More
+| What | File |
+| --- | --- |
+| Site name, URL, contact email, Instagram link, navigation | `config/site.ts` |
+| Products, packs, prices, delivery fee | `config/products.ts` |
+| Flavour colours, names and tasting notes | `config/flavours.ts` |
+| Reviews, benefits, nutrition notice | `config/content.ts` |
+| Brand colours, fonts, buttons | `app/globals.css` |
+| Homepage sections | `components/home/` |
+| 3D cans, fruit and liquid | `components/three/` |
 
-To learn more about Next.js, take a look at the following resources:
+Can labels are finished images in `public/images/textures/`, so changing a name or colour in `config/` does not change the 3D cans. The code that drew them is kept in `design/can-artwork.ts`. `three` is pinned to an exact version because the reflections file, `studio-light.bin`, depends on it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The cart lives in `store/cart.ts` and is saved in the browser's local storage.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Replace before launch
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Prices, pack sizes and delivery rules
+- `url`, `contactEmail` and `instagramUrl` in `config/site.ts`
+- Sample reviews (`reviews.isDemo` controls the "sample" label)
+- Ingredient list and nutrition figures
+- Draft privacy policy and terms
+- Newsletter, contact, account and checkout, which only validate in the browser
