@@ -1,10 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Outfit, Plus_Jakarta_Sans } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { Panels } from "@/components/layout/Panels";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -29,15 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="btn btn-plum fixed top-3 left-3 z-[70] -translate-y-24 focus:translate-y-0">
           Skip to content
         </a>
-        <SmoothScroll />
-        <Suspense>
-          <Header />
-        </Suspense>
-        <main id="main">{children}</main>
-        <Footer />
-        <Suspense>
-          <Panels />
-        </Suspense>
+        {children}
       </body>
     </html>
   );

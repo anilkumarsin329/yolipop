@@ -261,6 +261,63 @@
   }
 }
 
+/* Admin tables: rows become stacked cards on phones */
+@layer components {
+  .admin-table {
+    width: 100%;
+    text-align: left;
+  }
+  .admin-table th {
+    padding: 0 1rem 0.75rem;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    color: color-mix(in oklab, var(--color-plum) 72%, transparent);
+    white-space: nowrap;
+  }
+  .admin-table td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-plum) 10%, transparent);
+    vertical-align: middle;
+  }
+  .admin-table tbody tr {
+    position: relative;
+    transition: background-color 0.15s;
+  }
+  .admin-table :is(th, td):first-child {
+    padding-left: 1.5rem;
+  }
+  .admin-table :is(th, td):last-child {
+    padding-right: 1.5rem;
+  }
+  @media (max-width: 767px) {
+    .admin-table,
+    .admin-table tbody {
+      display: block;
+    }
+    .admin-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .admin-table tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.35rem 1rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid color-mix(in oklab, var(--color-plum) 10%, transparent);
+    }
+    .admin-table tbody td {
+      display: block;
+      padding: 0 !important;
+      border: 0;
+    }
+  }
+}
+
 @keyframes blob {
   to {
     rotate: 24deg;

@@ -1,6 +1,6 @@
 # YOLIPOP frontend
 
-Frontend-only storefront for YOLIPOP prebiotic sparkling soda. There is no backend, database, sign-in or payment.
+Frontend-only storefront for YOLIPOP prebiotic sparkling soda. There is no backend, database, real sign-in or payment.
 
 ```bash
 npm install
@@ -30,6 +30,15 @@ npm start -- -p 3100   # http://localhost:3100
 Can labels are finished images in `public/images/textures/`, so changing a name or colour in `config/` does not change the 3D cans. The code that drew them is kept in `design/can-artwork.ts`. `three` is pinned to an exact version because the reflections file, `studio-light.bin`, depends on it.
 
 The cart lives in `store/cart.ts` and is saved in the browser's local storage.
+
+## Admin preview
+
+Open `/admin`. The login screen has a button that fills in the demo login, which is set in `config/admin.ts`.
+
+- The login runs in the browser and protects nothing. Add real server-side sign-in before connecting real data, or remove `app/admin` before launch.
+- Orders and customers are invented in `lib/admin/orders.ts`. Starting stock, discounts and reviews are in `config/admin.ts`.
+- Changes are saved in this browser's localStorage and don't affect the shop. Settings has a reset button.
+- Shop pages live in `app/(store)`, so the admin has its own layout. URLs are unchanged.
 
 ## Replace before launch
 
